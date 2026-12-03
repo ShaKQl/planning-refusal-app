@@ -5,3 +5,4 @@ data/processed/
 Thumbs.db
 desktop.ini
 ~$*
+models/tuned.joblib
