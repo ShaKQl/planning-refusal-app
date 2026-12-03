@@ -30,12 +30,18 @@ files committed in `data/raw/`.
 |---|---|
 | `src/download_data.py` | download of the two layers |
 | `src/prep.py` | cleaning, labels, unit correction, features, split, preprocessing pipeline |
-| `notebooks/MLDA_CW1.ipynb` | analysis: loading, exploration, preparation (modelling and evaluation to follow) |
+| `src/modeling.py`, `src/train.py` | models, tuning grids, metrics, ablation; `train.py` tunes and caches (about 35 minutes) |
+| `notebooks/MLDA_CW1.ipynb` | analysis: loading, exploration, preparation, modelling, evaluation, interpretation |
+| `models/final_model.joblib` | selected pipeline (Random Forest) with its decision threshold |
+
+## Result (test period July-December 2025, 1,627 refused of 15,274)
+
+Final model by the rule set beforehand (best validation PR AUC): Random Forest, PR AUC 0.252, ROC AUC 0.748, recall 0.548, specificity 0.789, precision 0.236 (baseline PR AUC 0.107). XGBoost scored slightly higher on test (PR AUC 0.264). The description text carries most of the signal.
 
 ## Status
 
 - [x] Data load and join, exploratory analysis, preparation, split
-- [ ] Model training and tuning, evaluation
+- [x] Model training and tuning (5 models, time-series CV), evaluation on a held-out test period, interpretation
 - [ ] Streamlit application with dashboard, deployment
 - [ ] Lock file / Dockerfile, report
 
