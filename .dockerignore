@@ -1,0 +1,6 @@
+.git
+.venv
+notebooks
+models/tuned.joblib
+__pycache__
+*.ipynb
