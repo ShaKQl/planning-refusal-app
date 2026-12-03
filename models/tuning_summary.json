@@ -1,0 +1,47 @@
+[
+ {
+  "model":"Logistic Regression",
+  "best parameters":"{'C': 1.0, 'class_weight': None}",
+  "candidates":10,
+  "CV PR AUC":0.2928904873,
+  "sd":0.0108198998,
+  "train PR AUC":0.4429028204,
+  "seconds":101
+ },
+ {
+  "model":"Naive Bayes (Bernoulli)",
+  "best parameters":"{'alpha': 0.03}",
+  "candidates":6,
+  "CV PR AUC":0.2241750368,
+  "sd":0.0179273876,
+  "train PR AUC":0.2619289913,
+  "seconds":45
+ },
+ {
+  "model":"Decision Tree",
+  "best parameters":"{'class_weight': None, 'max_depth': None, 'min_samples_leaf': 100}",
+  "candidates":16,
+  "CV PR AUC":0.2361626433,
+  "sd":0.0052240657,
+  "train PR AUC":0.3255605755,
+  "seconds":177
+ },
+ {
+  "model":"Random Forest",
+  "best parameters":"{'class_weight': None, 'max_features': 0.05, 'min_samples_leaf': 10}",
+  "candidates":8,
+  "CV PR AUC":0.29287196,
+  "sd":0.0123223185,
+  "train PR AUC":0.7340696089,
+  "seconds":1047
+ },
+ {
+  "model":"XGBoost",
+  "best parameters":"{'learning_rate': 0.03, 'max_depth': 6, 'scale_pos_weight': 1.0}",
+  "candidates":8,
+  "CV PR AUC":0.3073345108,
+  "sd":0.0130285997,
+  "train PR AUC":0.6683757798,
+  "seconds":851
+ }
+]

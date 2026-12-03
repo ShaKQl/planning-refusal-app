@@ -1,0 +1,32 @@
+authority,applications,refused %,flagged %,recall,precision,ROC AUC
+Carlow County Council,190,12.105,30.526,0.87,0.345,0.903
+Cavan County Council,347,3.746,10.663,0.462,0.162,0.81
+Clare County Council,527,5.313,13.662,0.393,0.153,0.736
+Cork City Council,56,3.571,7.143,1.0,0.5,0.991
+Cork County Council,1241,6.93,20.306,0.512,0.175,0.753
+Donegal County Council,1064,6.391,8.459,0.206,0.156,0.741
+Dublin City Council,837,8.961,23.536,0.6,0.228,0.787
+Dun Laoghaire Rathdown County Council,711,10.549,13.783,0.28,0.214,0.686
+Fingal County Council,713,23.703,34.362,0.669,0.461,0.791
+Galway City Council,168,14.286,24.405,0.458,0.268,0.667
+Galway County Council,928,14.871,42.134,0.551,0.194,0.587
+Kerry County Council,634,11.987,28.233,0.553,0.235,0.744
+Kildare County Council,576,22.917,38.368,0.765,0.457,0.799
+Kilkenny County Council,422,5.687,22.986,0.625,0.155,0.804
+Laois County Council,332,6.325,15.06,0.429,0.18,0.79
+Leitrim County Council,110,4.545,7.273,0.2,0.125,0.602
+Limerick County Council,645,9.922,12.713,0.219,0.171,0.703
+Longford County Council,144,13.889,17.361,0.3,0.24,0.644
+Louth County Council,420,13.333,48.333,0.786,0.217,0.737
+Mayo County Council,608,7.072,10.362,0.581,0.397,0.83
+Meath County Council,693,11.977,38.528,0.639,0.199,0.687
+Monaghan County Council,249,6.827,15.663,0.353,0.154,0.732
+Offaly County Council,235,8.511,13.191,0.15,0.097,0.671
+Roscommon County Council,227,15.859,10.573,0.194,0.292,0.636
+Sligo County Council,232,6.466,9.483,0.333,0.227,0.752
+South Dublin County Council,432,7.87,22.685,0.706,0.245,0.835
+Tipperary County Council,597,5.36,7.035,0.219,0.167,0.721
+Waterford City and County Council,417,9.832,26.139,0.659,0.248,0.8
+Westmeath County Council,251,15.538,19.92,0.436,0.34,0.732
+Wexford County Council,725,15.034,62.759,0.706,0.169,0.579
+Wicklow County Council,543,10.866,41.989,0.78,0.202,0.734
