@@ -11,14 +11,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import prep as P
 
 MODELS = ROOT / "models"
-BLUE, GREY, RED = "#2f6db5", "#9aa5b1", "#d9534f"
-
-
-def page(title: str, caption: str = ""):
-    st.set_page_config(page_title=f"Planning refusals · {title}", page_icon=None, layout="wide")
-    st.title(title)
-    if caption:
-        st.caption(caption)
+BLUE, TEAL, WARM, GREY = "#2f5d50", "#7a9a8e", "#c2410c", "#b7ad9c"
 
 
 @st.cache_data(show_spinner="Loading and cleaning the planning register…")

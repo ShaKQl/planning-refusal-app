@@ -2,15 +2,19 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from common import P, evaluation, final_model, page, splits
+import theme
+from common import P, evaluation, final_model, splits
 
-page("Predict", "Score one application from what is known at submission. A screening aid, not a decision.")
 bundle, ev = final_model(), evaluation()
 model, threshold = bundle["model"], bundle["threshold"]
 train, _, _ = splits()
 centre = train.groupby("PlanningAuthority")[["Latitude", "Longitude"]].median()
 rates = train.groupby("PlanningAuthority").Refused.mean()
 type_rates = train.groupby("Type").Refused.mean()
+NEEDED = ["PlanningAuthority", "Type", "ReceivedDate", "Description", "SiteHa", "FloorArea", "NumResidentialUnits", "OneOffHouse", "Latitude", "Longitude"]
+
+theme.hero("Predict", "Score one application from the information available at submission. A screening aid, not a decision.",
+           ["single application", "CSV batch", f"flag at {threshold:.1%}"], eyebrow="Part F · using the model", live=f"Model: {bundle['name']}")
 
 
 def score(frame: pd.DataFrame) -> pd.DataFrame:
@@ -35,40 +39,33 @@ with tab1:
     if go:
         lat, lon = centre.loc[authority]
         row = pd.DataFrame([{"PlanningAuthority": authority, "Type": kind, "ReceivedDate": pd.Timestamp(received), "Description": description,
-                             "SiteHa": site or np.nan, "FloorArea": floor, "NumResidentialUnits": units, "OneOffHouse": one_off,
-                             "Latitude": lat, "Longitude": lon}])
+                             "SiteHa": site or np.nan, "FloorArea": floor, "NumResidentialUnits": units, "OneOffHouse": one_off, "Latitude": lat, "Longitude": lon}])
         p = float(score(row).probability.iloc[0])
-        a, b, c = st.columns(3)
-        a.metric("Estimated refusal probability", f"{p:.1%}", "above threshold" if p >= threshold else "below threshold", delta_color="inverse" if p >= threshold else "normal")
-        b.metric("Average for this authority", f"{rates[authority]:.1%}")
-        c.metric("Average for this type", f"{type_rates[kind]:.1%}")
-        st.write(f"The model flags an application at {threshold:.1%} or more (chosen to balance precision and recall on validation data). "
-                 f"At that threshold about {ev['test'][ev['final_model']]['Precision']:.0%} of flagged test applications were refused, against "
-                 f"{train.Refused.mean():.0%} overall.")
         flags = [k[3:].replace("_", " ") for k in P.KEYWORDS if int(P.add_features(row.assign(Description=description.lower()))[k].iloc[0])]
-        st.write("Themes found in the description:", ", ".join(flags) if flags else "none")
-        st.info("Coordinates are the authority's median location. The probability is a statistical estimate from past applications; "
-                "it says nothing about the merits of this proposal.")
+        theme.gauge(p, threshold, f"Themes found in the description: <b>{', '.join(flags) if flags else 'none'}</b>.")
+        theme.bars("Context: average refusal rate", pd.Series({f"this authority ({authority.replace(' County Council', '')})": rates[authority] * 100,
+                                                               f"this type ({kind})": type_rates[kind] * 100, "all applications": train.Refused.mean() * 100}))
+        theme.callout(f"At the {threshold:.1%} flag threshold about {ev['test'][ev['final_model']]['Precision']:.0%} of flagged test applications were refused, against "
+                      f"{train.Refused.mean():.0%} overall. Coordinates are the authority's median location. The probability is a statistical estimate from past "
+                      "applications, not a judgement on the proposal.", "note")
 
 with tab2:
-    st.write("Upload a CSV with columns: " + ", ".join(["PlanningAuthority", "Type", "ReceivedDate", "Description", "SiteHa", "FloorArea",
-                                                       "NumResidentialUnits", "OneOffHouse", "Latitude", "Longitude"]) + ". Or score a sample of real test-period applications.")
+    st.write("Upload a CSV with columns: " + ", ".join(NEEDED) + ". Or score a sample of real test-period applications.")
     up = st.file_uploader("CSV file", type="csv")
     if st.button("Score 200 applications from the test period"):
-        st.session_state["batch"] = splits()[2].sample(200, random_state=1)[["PlanningAuthority", "Type", "ReceivedDate", "Description", "SiteHa", "FloorArea",
-                                                                             "NumResidentialUnits", "OneOffHouse", "Latitude", "Longitude", "Refused"]]
+        st.session_state["batch"] = splits()[2].sample(200, random_state=1)[NEEDED + ["Refused"]]
     if up is not None:
         st.session_state["batch"] = pd.read_csv(up, parse_dates=["ReceivedDate"])
     if "batch" in st.session_state:
         batch = st.session_state["batch"]
-        needed = ["PlanningAuthority", "Type", "ReceivedDate", "Description", "SiteHa", "FloorArea", "NumResidentialUnits", "OneOffHouse", "Latitude", "Longitude"]
-        missing = [c for c in needed if c not in batch.columns]
+        missing = [c for c in NEEDED if c not in batch.columns]
         if missing:
             st.error(f"Missing columns: {missing}")
         else:
             out = score(batch)
             out["flagged"] = out.probability >= threshold
             shown = [c for c in ["PlanningAuthority", "Type", "probability", "flagged", "Refused"] if c in out.columns]
-            st.write(f"{int(out.flagged.sum())} of {len(out)} applications flagged.")
-            st.dataframe(out[shown].sort_values("probability", ascending=False).round(3), use_container_width=True)
+            theme.kpis([{"label": "Applications scored", "value": len(out)}, {"label": "Flagged as high risk", "value": int(out.flagged.sum()), "warm": True,
+                                                                          "note": f"{out.flagged.mean():.0%} of the batch"}])
+            st.dataframe(out[shown].sort_values("probability", ascending=False).round(3).style.background_gradient(subset=["probability"], cmap="Oranges"), use_container_width=True)
             st.download_button("Download scores", out[shown].to_csv(index=False).encode(), "scores.csv", "text/csv")
